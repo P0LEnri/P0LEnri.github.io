@@ -3,7 +3,7 @@
 
 :root{
   color-scheme:light;
-  --red:#c60c30; --ink:#210a10; --paper:#fff; --pink:#ffc9d3;
+  --ink:#0b0b0b; --paper:#fff; --pink:#ffc9d3; --magenta:#d4006a;
   --marigold:#ffb31a; --blue:#1f3fc4; --teal:#006b5e;
   --display:Anybody,"Arial Black",sans-serif;
   --body:"Hanken Grotesk",system-ui,sans-serif;
@@ -29,34 +29,34 @@ html[lang=en] body [lang=es],html[lang=es] body [lang=en]{display:none}
 .rings{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 /* Header and hero */
-.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 header{position:relative;z-index:2;display:flex;align-items:center;gap:8px 28px;padding:18px var(--gutter)}
 header nav{display:flex;gap:28px;margin-right:auto}
 header a{text-decoration:none;font-weight:600;padding-block:10px}
 header a:hover{text-decoration:underline}
 .lang{display:flex}
 .lang button{font:600 16px var(--body);color:inherit;background:none;border:0;min-width:44px;height:44px;cursor:pointer;border-radius:10px}
-.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;min-height:min(720px,calc(100svh - 80px));padding-left:var(--gutter)}
 .hero-copy{padding-block:32px 72px;position:relative;z-index:1}
 h1{font-size:clamp(52px,8.6vw,136px);font-weight:850;font-stretch:88%;line-height:.9;letter-spacing:-.025em}
 h1 span{display:block}
 .lead{font-size:clamp(19px,1.7vw,24px);line-height:1.4;max-width:29em;margin-top:28px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;border:2px solid #fff;background:#fff;color:var(--red);font:700 17px var(--body);text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;border:2px solid #fff;background:#fff;color:var(--ink);font:700 17px var(--body);text-decoration:none;cursor:pointer}
 .btn.alt{background:transparent;color:#fff}
-.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:hover{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
 .hero .rings{align-self:end;width:100%;height:auto;max-height:860px}
-.hero .rings path{animation:ring .5s both;animation-delay:calc(var(--k)*45ms)}
-@keyframes ring{from{opacity:0}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.is-3d .rings{visibility:hidden}
 
 /* How a project travels */
 .intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:64px}
 .route li{position:relative;padding-right:24px}
-.route li::before{content:"";position:absolute;left:0;right:0;top:36px;height:16px;background:var(--red)}
+.route li::before{content:"";position:absolute;left:0;right:0;top:36px;height:16px;background:var(--ink)}
 .route li:last-child::before{right:auto;width:44px}
-.route svg{position:relative;display:block;width:88px;height:88px;border-radius:22px;background:var(--red);outline:8px solid #fff;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.route svg{position:relative;display:block;width:88px;height:88px;border-radius:22px;background:var(--ink);outline:8px solid #fff;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .route h3{margin:28px 0 8px}
 
 /* Projects */
@@ -71,38 +71,37 @@ h1 span{display:block}
 .tile .with{font-weight:700}
 .t1{--a:var(--ink);--b:var(--marigold);--t:var(--ink)}
 .t2{--a:#fff;--b:var(--blue);--t:#fff}
-.t3{--a:var(--red);--b:var(--pink);--t:var(--ink)}
+.t3{--a:var(--magenta);--b:var(--pink);--t:var(--ink)}
 .t4{--a:#fff;--b:var(--teal);--t:#fff}
 
 /* Experience */
 .jobs{margin-top:56px}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 64px;padding-block:36px;border-top:3px solid var(--ink)}
 .job h3{font-size:clamp(24px,2.3vw,32px)}
-.when{font:800 clamp(24px,2.3vw,32px)/1.15 var(--display);font-stretch:80%;color:var(--red)}
+.when{font:800 clamp(24px,2.3vw,32px)/1.15 var(--display);font-stretch:80%;color:var(--ink)}
 .org{font-weight:700;margin-top:6px}
 .job ul{margin-top:16px;display:grid;gap:10px;max-width:68ch}
 
 /* Credentials */
-.creds{background:var(--pink)}
+.creds{background:var(--ink);color:#fff}
 .certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;margin-top:56px}
-.certs b{display:block;font:850 clamp(40px,5.2vw,76px)/1 var(--display);font-stretch:68%;color:var(--red);letter-spacing:-.01em;white-space:nowrap}
+.certs b{display:block;font:850 clamp(40px,5.2vw,76px)/1 var(--display);font-stretch:68%;letter-spacing:-.01em;white-space:nowrap}
 .certs span{display:block;margin-top:8px;max-width:22em}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;margin-top:80px}
 .facts dt{font-weight:700;margin-top:16px}
 
 /* Contact */
-.contact{background:var(--red);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 80px}
 .contact h2+p{margin:20px 0 28px;max-width:34em}
 .links{display:grid;gap:4px;justify-items:start}
 .links a{font-weight:700;font-size:20px;padding-block:8px}
 form{display:grid;gap:18px}
 label{display:grid;gap:6px;font-weight:700}
-input,textarea{font:17px/1.4 var(--body);color:var(--ink);background:#fff;border:0;border-radius:12px;padding:14px 16px;width:100%}
+input,textarea{font:17px/1.4 var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;width:100%}
 textarea{min-height:150px;resize:vertical}
-form .btn{justify-self:start}
+form .btn{justify-self:start;background:var(--ink);border-color:var(--ink);color:#fff}
 form .btn:disabled{opacity:.6}
-footer{background:var(--red);color:#fff;padding:0 var(--gutter) 32px}
+footer{background:var(--ink);color:#fff;padding:28px var(--gutter)}
 
 @media(max-width:900px){
   .hero-in{grid-template-columns:minmax(0,1fr);padding:0;min-height:0}
@@ -124,4 +123,4 @@ footer{background:var(--red);color:#fff;padding:0 var(--gutter) 32px}
   header nav a:not(.keep){display:none}
   .tile:nth-child(even) div{padding-inline:var(--gutter)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .rings path{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
