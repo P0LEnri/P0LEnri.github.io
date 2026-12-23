@@ -75,6 +75,7 @@ h1 span{display:block}
 .t4{--a:#fff;--b:var(--teal);--t:#fff}
 
 /* Experience */
+#experience{padding-top:0}
 .jobs{margin-top:56px}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 64px;padding-block:36px;border-top:3px solid var(--ink)}
 .job h3{font-size:clamp(24px,2.3vw,32px)}
@@ -106,7 +107,7 @@ footer{background:var(--ink);color:#fff;padding:28px var(--gutter)}
 @media(max-width:900px){
   .hero-in{grid-template-columns:minmax(0,1fr);padding:0;min-height:0}
   .hero-copy{padding:20px var(--gutter) 0}
-  .hero .rings{width:min(100%,620px);margin-inline:auto}
+  .hero .rings{width:min(100%,620px);margin:28px auto 0}
   .intro,.contact .wrap,.facts{grid-template-columns:minmax(0,1fr)}
   .route{grid-template-columns:minmax(0,1fr);margin-top:48px}
   .route li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 24px;padding:0 0 36px}

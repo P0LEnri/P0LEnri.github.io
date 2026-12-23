@@ -1,4 +1,4 @@
-// The "EIO" monogram as a terraced sculpture. Same strokes as the SVG in
+// A chat agent (speech bubble with a face) as a terraced sculpture. Same strokes as the SVG in
 // index.html, ray-marched in one fragment shader, so there is no 3D library.
 // The SVG stays as the fallback: no WebGL, or a device too slow for it.
 {
@@ -19,15 +19,16 @@
     vec2 q = p - a, d = b - a;
     return length(q - d * clamp(dot(q, d) / dot(d, d), 0., 1.));
   }
-  // Distance to the centre line of the letters (SVG units, y up, centred).
-  float letters(vec2 p){
-    float e = min(seg(p, vec2(-270,150), vec2(-270,-150)), seg(p, vec2(-270,0), vec2(-160,0)));
-    vec2 m = vec2(p.x, abs(p.y));
-    e = min(e, seg(m, vec2(-270,150), vec2(-130,150)));
-    float i = seg(p, vec2(0,150), vec2(0,-3000));
-    vec2 q = abs(p - vec2(210,0)) - vec2(0,70);
-    float o = abs(length(max(q, 0.)) + min(max(q.x, q.y), 0.) - 80.);
-    return min(e, min(i, o));
+  // Distance to the centre line of the drawing (SVG units, y up, centred).
+  float drawing(vec2 p){
+    vec2 m = vec2(abs(p.x), p.y);
+    vec2 h = abs(p - vec2(0,20)) - vec2(150,70);
+    float e = abs(length(max(h, 0.)) + min(max(h.x, h.y), 0.) - 90.);
+    e = min(e, seg(p, vec2(-110,-140), vec2(-170,-235)));
+    e = min(e, seg(m, vec2(95,65), vec2(95,35)));
+    vec2 q = vec2(m.x, 15. - p.y);
+    e = min(e, q.x < q.y * 1. ? abs(length(q) - 70.) : length(q - vec2(49.5)));
+    return e;
   }
   float box(float d, float z, float k){
     vec2 q = vec2(d - CORE - STEP * k, z - rise * (LAST + 1. - k));
@@ -35,7 +36,7 @@
   }
   // Nearest terrace: project onto the staircase slope, then test neighbours.
   float map(vec3 p){
-    float d = letters(p.xy);
+    float d = drawing(p.xy);
     float k = floor(((d - CORE) * STEP + (rise * (LAST + 1.) - p.z) * rise) / (STEP * STEP + rise * rise));
     float s = 1e5;
     for (int i = -1; i < 3; i++) s = min(s, box(d, p.z, clamp(k + float(i), 0., LAST)));
@@ -60,7 +61,7 @@
     vec3 p = ro + rd * t;
     vec2 e = vec2(.25, 0);
     vec3 n = normalize(vec3(map(p+e.xyy)-map(p-e.xyy), map(p+e.yxy)-map(p-e.yxy), map(p+e.yyx)-map(p-e.yyx)) + 1e-5);
-    float k = clamp(ceil((letters(p.xy) - CORE) / STEP - .06), 0., LAST);
+    float k = clamp(ceil((drawing(p.xy) - CORE) / STEP - .06), 0., LAST);
     float white = 1. - mod(k, 2.);
     // Short soft shadow so each step grounds the one above it.
     float sh = 1., u = 2.;
@@ -105,7 +106,7 @@
       canvas.width = Math.round(h.width * scale);
       canvas.height = Math.round(h.height * scale);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      // viewBox is 920 x 800; the letters are centred on (460, 370).
+      // viewBox is 920 x 800; the drawing is centred on (460, 370).
       const unit = (f.width / 920) * scale;
       gl.uniform1f(uUnit, unit);
       gl.uniform2f(uCentre, (f.left - h.left) * scale + 460 * unit, (h.bottom - f.top) * scale - 370 * unit);
